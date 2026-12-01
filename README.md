@@ -40,7 +40,7 @@
 ### 独立支线
 | 目录 | 内容 |
 |---|---|
-| `PortalAutoLogin/` | 校园网门户自动登录(PowerShell + VBS)。**含明文口令,勿推送到公共远程** |
+| `PortalAutoLogin/` | 校园网门户自动登录(PowerShell + VBS)。入口 `run.cmd`；账号密码在 `config.json`(不入库)，模板 `config.example.json` |
 | `dsh-routing-suite/` | git submodule,远程 `github.com/yjh051108/dsh-routing-suite` |
 | `bak_*/`、`PID_backup_*/` | 各阶段整目录备份(cmt/corner/cornerspeed/key/key3/key4/track) |
 | `.dsh-*/`、`.acl-recovery/` | dsh 套件与 ACL 相关的历史备份 |
