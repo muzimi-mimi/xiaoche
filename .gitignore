@@ -51,6 +51,14 @@ keil_PID/mx.scratch/
 /a-main.su
 /tp.c
 
+# 固件整目录副本(带序号,如 "keil_PID - 副本 (2)")与 Keil 根目录中间产物
+# 上面的 "keil_PID - 副本/" 只匹配无序号的那一份,带序号的 5 份共 1520 个文件
+# 一直挂在 git status 里,任何一次 git add -A 都会把整份工程提交进去(2026-12-01)
+keil_PID - 副本*/
+keil_PID/MDK-ARM/*.o
+keil_PID/MDK-ARM/*.d
+keil_PID/MDK-ARM/*.crf
+
 # 多 agent 认领锁(AGENTS.md 第 7.1 节):会话级软锁,不入库
 .agent-lease
 
