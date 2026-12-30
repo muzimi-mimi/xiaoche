@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>图 5 · 理想运放的三级运算</title>
+<style>
+:root{color-scheme:light;--bg:#eff3f8;--card:#fcfdff;--fg:#192e47;--line:#d8e1ee;--muted:#506781;--blue:#2456c4;--teal:#007669;--amber:#a14e11;--soft:#e9f0ff;--active:#f6faff}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0c1421;--card:#142031;--fg:#e2ecf8;--line:#35475d;--muted:#b2c4d9;--blue:#94b7ff;--teal:#55dcca;--amber:#ffb477;--soft:#223551;--active:#10233a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,"Microsoft YaHei",sans-serif;padding:clamp(8px,3vw,32px)}
+main{max-width:1000px;margin:auto}
+h1{font-size:clamp(19px,3vw,24px);margin:0 0 15px}h1 span{font-size:15px;color:var(--blue);margin-right:13px}
+article{border:1px solid var(--line);border-radius:18px;background:var(--card);overflow:hidden;box-shadow:0 10px 32px #152c5010}
+header,nav{display:flex;align-items:center;gap:7px;white-space:nowrap}
+header{padding:12px;justify-content:space-between;border-bottom:1px solid var(--line)}
+nav,.canvas,footer{overflow-x:auto}
+button{line-height:1.6;font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;border:0;background:transparent;color:var(--muted);padding:8px 14px;border-radius:8px}
+button:hover{background:var(--soft)}
+button[aria-pressed=true]{background:var(--blue);color:var(--active)}
+#badge{background:color-mix(in srgb,var(--teal) 9%,var(--card));color:var(--teal);padding:5px 10px;border-radius:15px;font-size:13px}
+svg{display:block;width:100%;min-width:760px;font-size:17px;font-variant-numeric:tabular-nums}
+path,rect,circle{stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;fill:none}
+.zone{fill:currentColor;fill-opacity:.035;stroke-opacity:.35;stroke-width:1.3;stroke-dasharray:6 6}
+text{fill:currentColor;text-anchor:middle}
+.label{font-size:18px;font-weight:650}
+.output{font-size:20px;font-weight:700}
+.blue{color:var(--blue)}.teal{color:var(--teal)}.amber{color:var(--amber)}
+.dot{fill:currentColor;stroke:none}
+.chip{fill:var(--card)}
+.sign{font-size:21px;font-weight:600}
+.group{transition:opacity .2s}
+.dimmed{opacity:.22}
+.selected .feedback{stroke-dasharray:7 4;animation:flow .9s linear infinite}
+@keyframes flow{from{stroke-dashoffset:22}to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.selected .feedback{animation:none}}
+footer{padding:14px 18px;text-align:center;white-space:nowrap;font-weight:600;color:var(--blue);background:var(--soft)}
+</style>
+<main>
+<h1><span>图 5</span>理想运放的三级运算</h1>
+<article>
+<header><nav aria-label="按运放查看计算">
+<button aria-controls="amp1 amp2 amp3">总览</button>
+<button aria-controls="amp1">① A₁ 求和</button>
+<button aria-controls="amp2">② A₂ 跟随</button>
+<button aria-controls="amp3">③ A₃ 相减</button>
+</nav><span id="badge"></span></header>
+<div class="canvas">
+<svg viewBox="0 0 940 484" role="img" aria-labelledby="title desc">
+<title id="title">图 5 中的三个运算放大器</title>
+<desc id="desc">A1 将两路输入反相加权求和，A2 跟随负三百毫伏，A3 对两个输出做加权减法。</desc>
+<defs>
+ <circle id="dot" class="dot" r="4"/>
+ <circle id="port" class="chip" r="5"/>
+ <rect id="res" class="chip" x="-24" y="-8" width="48" height="16" rx="1"/>
+ <g id="op"><path class="chip" d="M0 -58L112 0L0 58Z"/></g>
+</defs>
+<rect class="zone blue" x="17" y="16" width="446" height="250" rx="14"/>
+<rect class="zone teal" x="17" y="285" width="446" height="183" rx="14"/>
+<rect class="zone amber" x="483" y="16" width="440" height="452" rx="14"/>
+<g id="amp1" class="group">
+ <g class="blue">
+ <text x="102" y="47" class="label">反相加权求和</text>
+ <path class="feedback" d="M420 164V74H339M291 74H215V101"/>
+ <use href="#res" x="315" y="74"/><text x="315" y="54">120 kΩ</text>
+ </g>
+ <path d="M126 101H140M188 101H215V140H262M126 140H140M188 140H215M262 188H236V219M222 219H250M227 225H245M232 231H240M374 164H420"/>
+ <use href="#port" x="121" y="101"/><use href="#port" x="121" y="140"/>
+ <text x="66" y="107">−100 mV</text><text x="66" y="146">+100 mV</text>
+ <use href="#res" x="164" y="101"/><use href="#res" x="164" y="140"/>
+ <text x="164" y="81">60 kΩ</text><text x="164" y="174">40 kΩ</text>
+ <use href="#dot" x="215" y="101"/><use href="#dot" x="215" y="140"/>
+ <use href="#op" x="262" y="164"/>
+ <g class="sign"><text x="281" y="147">−</text><text x="281" y="195">+</text></g>
+ <text class="label" x="311" y="170">A₁</text>
+ <g class="blue"><text x="239" y="123">0 V</text><text x="206" y="208">0 V</text>
+ <text class="output" x="374" y="238">Uₒ₁ = −100 mV</text></g>
+</g>
+<g id="amp2" class="group">
+ <text class="label teal" x="88" y="319">电压跟随</text>
+ <path d="M126 354H262M374 378H420"/>
+ <use href="#port" x="121" y="354"/><text x="66" y="360">−300 mV</text>
+ <path class="teal feedback" d="M420 378V445H214V402H262"/>
+ <use href="#op" x="262" y="378"/>
+ <g class="sign"><text x="281" y="361">+</text><text x="281" y="409">−</text></g>
+ <text class="label" x="311" y="384">A₂</text>
+ <text class="teal output" x="362" y="312">Uₒ₂ = −300 mV</text>
+ <text class="teal" x="103" y="420">输出直接反馈</text>
+</g>
+<g id="amp3" class="group">
+ <text class="amber label" x="558" y="47">加权减法</text>
+ <path d="M420 164H526M574 164H678M420 378H622V212H678M790 188H890"/>
+ <use href="#res" x="550" y="164"/><text x="550" y="144">120 kΩ</text>
+ <g class="amber">
+ <path class="feedback" d="M839 188V81H755M707 81H622V164"/>
+ <use href="#res" x="731" y="81"/><text x="731" y="60">120 kΩ</text>
+ <path d="M622 164H678M622 212H678"/>
+ <use href="#dot" x="622" y="164"/>
+ </g>
+ <use href="#op" x="678" y="188"/>
+ <g class="sign"><text x="697" y="171">−</text><text x="697" y="219">+</text></g>
+ <text class="label" x="727" y="194">A₃</text>
+ <use href="#dot" x="839" y="188"/><use href="#port" x="895" y="188"/>
+ <text x="872" y="169" class="amber label">Uₒ</text>
+ <g class="amber">
+ <text x="685" y="119">−300 mV</text><text x="685" y="273">−300 mV</text><text x="739" y="332" class="label">虚短　V₋ = V₊</text>
+
+ <text x="739" y="383">Uₒ = 2Uₒ₂ − Uₒ₁</text>
+ <text x="739" y="431" class="output">Uₒ = −500 mV</text>
+ </g>
+ <text class="blue" x="546" y="201">−100 mV</text>
+ <text class="teal" x="546" y="362">−300 mV</text>
+</g>
+<use href="#dot" x="420" y="164" class="blue"/><use href="#dot" x="420" y="378" class="teal"/>
+</svg>
+</div>
+<footer id="tip" aria-live="polite"></footer>
+</article>
+</main>
+<script>
+const stages=[
+ ['理想运放 · 负反馈','先分别求出 A₁ 和 A₂ 的输出，再把它们代入 A₃。'],
+ ['反相端为 0 V','Uₒ₁ = −2 × (−100) − 3 × (+100) = +200 − 300 = −100 mV'],
+ ['增益为 1','输出接回反相端，利用虚短可得 Uₒ₂ = V₋ = V₊ = −300 mV。'],
+ ['反相端为 −300 mV','两只 120 kΩ 电阻的中点为 −300 mV，所以 Uₒ = 2 × (−300) − (−100) = −500 mV。']
+];
+const buttons=[...document.querySelectorAll('button')];
+function select(n){
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===n));
+ document.querySelectorAll('.group').forEach(g=>{
+   const active=buttons[n].getAttribute('aria-controls').split(' ').includes(g.id);
+   g.classList.toggle('dimmed',!active);
+   g.classList.toggle('selected',n>0&&active);
+ });
+ document.getElementById('badge').textContent=stages[n][0];
+ document.getElementById('tip').textContent=stages[n][1];
+ buttons[n].scrollIntoView({block:'nearest',inline:'nearest'});
+ const wrap=document.querySelector('.canvas');
+ wrap.scrollLeft=n===3?wrap.scrollWidth:0;
+}
+buttons.forEach((b,i)=>b.onclick=()=>select(i));
+select(0);
+</script>
+</html>
