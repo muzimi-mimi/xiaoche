@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>图 4 · 恒流源差动放大电路</title>
+<style>
+:root{color-scheme:light;--bg:#edf2f7;--card:#fcfdff;--line:#dce4ed;--ink:#172c43;--muted:#52687e;--blue:#2357cd;--teal:#00766c;--gold:#a15a0b;--soft:#eaf1ff;--on:#f6f9ff}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0c1320;--card:#131f2f;--line:#304258;--ink:#e4efff;--muted:#acc0d5;--blue:#8fb6ff;--teal:#58dcc9;--gold:#ffbe70;--soft:#203450;--on:#10233f}}
+*{box-sizing:border-box}
+body{margin:0;padding:clamp(8px,3vw,36px);background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:880px;margin:auto}
+h1{font-size:clamp(19px,3vw,25px);letter-spacing:.02em;margin:0 0 15px}
+h1 span{color:var(--blue);font-size:15px;margin-right:14px}
+article{background:var(--card);box-shadow:0 12px 34px #19335b0a;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+header,nav,.control{display:flex;align-items:center;gap:8px}
+header{padding:12px;border-bottom:1px solid var(--line);justify-content:space-between}
+nav,.canvas,footer{overflow-x:auto}
+nav{min-width:0}
+button,header span,footer{white-space:nowrap}
+button{cursor:pointer;background:none;color:var(--muted);border:none;font:inherit;font-weight:600;font-size:14px;padding:8px 12px;border-radius:9px}
+button:hover{background:var(--soft)}
+button[aria-pressed=true]{background:var(--blue);color:var(--on)}
+header span{font-size:13px;color:var(--teal);background:color-mix(in srgb,var(--teal) 9%,var(--card));padding:4px 10px;border-radius:20px}
+svg{display:block;width:100%;min-width:640px;font-size:16px}
+path,rect,circle{fill:none;stroke:currentColor;stroke-width:2.2;stroke-linejoin:round;stroke-linecap:round}
+text{fill:currentColor;text-anchor:middle;font-variant-numeric:tabular-nums}
+.dot,.arrow{fill:currentColor;stroke:none}
+.port{fill:var(--card)}
+.blue{color:var(--blue)}.teal{color:var(--teal)}.gold{color:var(--gold)}.muted{color:var(--muted)}
+.em{font-size:19px;font-weight:650}
+.zone{fill:currentColor;fill-opacity:.032;stroke-dasharray:5 6;stroke-opacity:.4;stroke-width:1.3}
+.dimmed{opacity:.22}
+.flow{stroke-dasharray:5 6;animation:flow 1s linear infinite;stroke-width:3}
+@keyframes flow{to{stroke-dashoffset:-22}}
+@media(prefers-reduced-motion:reduce){.flow{animation:none}}
+.control{justify-content:center;font-size:14px;padding:12px 10px;border-top:1px solid var(--line);flex-wrap:wrap;gap:12px}
+input{width:min(27vw,220px);accent-color:var(--blue);margin:0}
+output{font-weight:650;color:var(--blue);min-width:70px;text-align:right;font-variant-numeric:tabular-nums}
+.control button{padding:4px 9px;background:var(--soft);color:var(--blue)}
+footer{padding:13px 18px;background:var(--soft);font-weight:600;color:var(--blue);text-align:center}
+[hidden]{display:none}
+</style>
+<main>
+<h1><span>图 4</span>恒流源差动放大电路</h1>
+<article>
+<header><nav aria-label="解题步骤">
+<button>① 算尾电流</button><button>② 看静态分流</button><button>③ 微变等效</button>
+</nav><span id="badge"></span></header>
+<div class="canvas">
+<svg viewBox="0 0 780 448" role="img" aria-labelledby="title">
+<title id="title">差动放大电路</title>
+<defs>
+ <g id="gnd"><path d="M-14 0H14M-9 6H9M-4 12H4"/></g>
+ <g id="npn"><path d="M-22 -21V21" style="stroke-width:4"/><path d="M0 -30L-22 -13M-22 13L0 30"/><path class="arrow" d="M0 30L-14 26L-7 17Z"/></g>
+ <g id="rc"><rect x="-8" y="0" width="16" height="38" rx="1"/></g>
+ <g id="src"><path d="M0 -32L26 0L0 32L-26 0Z M0 -15V13"/><path class="arrow" d="M0 18L-6 7H6Z"/></g>
+ <circle id="dot" r="4" class="dot"/>
+ <circle id="port" r="5" class="port"/>
+</defs>
+<g id="dc">
+ <g id="pair">
+ <path d="M250 55V37H530V55M390 37V31M250 93V120M530 93V120M250 180V206H530V180"/>
+ <text x="390" y="17">+15 V</text><use href="#dot" x="390" y="37"/>
+ <use href="#rc" x="250" y="55"/><use href="#rc" x="530" y="55"/>
+ <text x="183" y="80">Rᴄ  5.1 kΩ</text><text x="598" y="80">Rᴄ  5.1 kΩ</text>
+ <use href="#npn" x="250" y="150"/><use href="#npn" transform="translate(530 150) scale(-1 1)"/>
+ <path d="M228 150H96V167M552 150H684V167"/>
+ <use href="#gnd" x="96" y="167"/><use href="#gnd" x="684" y="167"/>
+ <text x="96" y="136">0 V</text><text x="684" y="136">0 V</text>
+ <text x="191" y="178">T₁</text><text x="589" y="178">T₂</text>
+ <g class="blue">
+ <use href="#dot" x="250" y="109"/><text x="181" y="115">12.49 V</text>
+ <path d="M273 101V146M507 101V146" class="flow"/>
+ <path class="arrow" d="M273 152l-6 -12h12Z M507 152l-6 -12h12Z"/>
+ <text x="390" y="79">两管对称，电流平分</text>
+ <text class="em" x="390" y="116">每支约 0.493 mA</text>
+ </g>
+ <text class="teal" x="390" y="185">共射点  −0.60 V</text>
+ </g>
+ <use href="#dot" x="390" y="206"/><path d="M390 206V243"/>
+ <g class="gold"><path class="arrow" d="M416 251l-6 -12h12Z"/><path d="M416 221V244" class="flow"/><text x="494" y="241">0.985 mA</text></g>
+ <g id="bias">
+ <use href="#npn" x="390" y="273"/>
+ <text x="425" y="281">T₃</text>
+ <path d="M368 273H146M108 273H57V290M202 273V330M202 368V397H390V368M390 303V330M295 397V411"/>
+ <use href="#gnd" x="57" y="290"/><use href="#rc" transform="translate(108 273) rotate(-90)"/>
+ <use href="#rc" x="202" y="330"/><use href="#rc" x="390" y="330"/>
+ <use href="#dot" x="202" y="273"/><use href="#dot" x="295" y="397"/>
+ <text x="127" y="254">R₁  11 kΩ</text><text x="134" y="355">R₂  3.8 kΩ</text>
+ <text x="321" y="355">Rᴇ  3.3 kΩ</text>
+ <text x="295" y="432">−15 V</text>
+ <text class="blue" x="277" y="256">B₃  −11.15 V</text>
+ <text class="teal" x="295" y="311">E₃  −11.75 V</text>
+ </g>
+ <rect class="zone blue" x="473" y="277" width="279" height="136" rx="14"/>
+ <text id="step" class="blue em" x="612" y="311"></text>
+ <text id="eq1" x="612" y="350"></text><text id="eq2" x="612" y="383"></text>
+</g>
+<g id="ac">
+ <rect class="zone blue" x="20" y="21" width="326" height="341" rx="16"/>
+ <rect class="zone teal" x="434" y="21" width="326" height="341" rx="16"/>
+ <g class="blue"><text x="98" y="56" class="em">T₁ · 左管</text></g>
+ <g class="teal"><text x="682" y="56" class="em">T₂ · 右管</text></g>
+ <use href="#gnd" transform="translate(244 49) scale(1 -1)"/>
+ <use href="#gnd" transform="translate(536 49) scale(1 -1)"/>
+ <path d="M244 49V70M244 108V205M536 49V70M536 108V205M536 134H717"/>
+ <use href="#rc" x="244" y="70"/><use href="#rc" x="536" y="70"/>
+ <text x="175" y="89">Rᴄ  5.1 kΩ</text><text x="605" y="89">Rᴄ  5.1 kΩ</text>
+ <use href="#dot" x="244" y="134"/><use href="#dot" x="536" y="134"/><use href="#port" x="717" y="134"/>
+ <text x="207" y="140">c₁</text><text x="499" y="140">c₂</text>
+ <g class="teal"><text x="661" y="120" id="out" class="em"></text></g>
+ <g class="muted"><text x="390" y="53">交流地</text><text x="390" y="100">β = 50</text></g>
+ <path d="M101 206V226M101 264V326H679V264M679 226V206M244 269V326M536 269V326M390 326V356"/>
+ <use href="#rc" x="101" y="226"/><use href="#rc" x="679" y="226"/>
+ <use href="#port" x="101" y="206"/><use href="#port" x="679" y="206"/>
+ <text x="68" y="212">b₁</text><text x="712" y="212">b₂</text>
+ <text x="147" y="251">r<tspan dy="4" font-size="15">be</tspan></text><text x="633" y="251">r<tspan dy="4" font-size="15">be</tspan></text>
+ <g class="blue">
+ <text x="104" y="157">+uᵢ / 2</text><text x="104" y="181" class="em" id="left"></text>
+ <use href="#src" x="244" y="237"/><text x="296" y="243">βi<tspan dy="4" font-size="15">b1</tspan></text>
+ <text x="173" y="283">ΔIᴄ₁</text><text x="173" y="309" id="ic1"></text>
+ </g>
+ <g class="teal">
+ <text x="679" y="157">−uᵢ / 2</text><text x="679" y="181" class="em" id="right"></text>
+ <use href="#src" x="536" y="237"/><text x="484" y="243">βi<tspan dy="4" font-size="15">b2</tspan></text>
+ <text x="607" y="283">ΔIᴄ₂</text><text x="607" y="309" id="ic2"></text>
+ </g>
+ <use href="#dot" x="244" y="326"/><use href="#dot" x="536" y="326"/><use href="#dot" x="390" y="326"/>
+ <use href="#gnd" x="390" y="356"/>
+ <text x="390" y="307" class="gold">e₁ = e₂</text>
+ <text x="390" y="399" class="em">共射点是交流虚地</text>
+ <text x="390" y="429" class="muted">两支电流的变化量相抵，尾电流不变。每管的 r<tspan dy="4" font-size="15">be</tspan><tspan dy="-4"> ≈ 2.99 kΩ。</tspan></text>
+</g>
+</svg>
+</div>
+<div class="control" id="control">
+<label for="ui">差模输入 uᵢ</label>
+<input type="range" id="ui" min="-2" max="2" step="0.1" value="1">
+<output for="ui" id="value"></output><button id="reset">归零</button>
+</div>
+<footer aria-live="polite" id="tip"></footer>
+</article>
+</main>
+<script>
+const el=id=>document.getElementById(id);
+const put=(id,s)=>el(id).textContent=s;
+const tabs=[...document.querySelectorAll('nav button')];
+const steps=[
+ ['直流 · 分压','先求 Rᴇ 上的电压','3.851 − 0.6 = 3.251 V','3.251 V ÷ 3.3 kΩ ≈ 0.985 mA','忽略基极电流，尾电流 Iᴄ₃ ≈ Iᴇ₃ ≈ 0.985 mA。'],
+ ['直流 · 对称','再算集射极电压','Vᴄ₁ ≈ 15 − 0.493 × 5.1','Uᴄᴇ₁ ≈ 12.49 − (−0.60)','两管均分尾电流，Iᴄ₁ ≈ 0.493 mA，Uᴄᴇ₁ ≈ 13.09 V。'],
+ ['差模 · 右侧输出','','','','Aᴅ = uₒ / uᵢ = +βRᴄ / (2rbe) ≈ +42.6，右侧输出与差模输入同相。']
+];
+function select(n){
+ tabs.forEach((b,i)=>b.setAttribute('aria-pressed',i===n));
+ ['badge','step','eq1','eq2','tip'].forEach((id,i)=>put(id,steps[n][i]));
+ put('title',tabs[n].textContent+' · '+steps[n][0]);
+ el('dc').style.display=n===2?'none':'';
+ el('ac').style.display=n===2?'':'none';
+ el('control').hidden=n!==2;
+ el('pair').classList.toggle('dimmed',n===0);
+ el('bias').classList.toggle('dimmed',n===1);
+ tabs[n].scrollIntoView({inline:'nearest',block:'nearest'});
+}
+function update(){
+ const u=Number(el('ui').value),i=50*u/(2*2.991680798);
+ const signed=(v,d)=> (v>0?'+':v<0?'−':'')+Math.abs(v).toFixed(d);
+ put('value',signed(u,1)+' mV');
+ put('left',signed(u/2,2)+' mV');put('right',signed(-u/2,2)+' mV');
+ put('ic1',signed(i,2)+' μA');put('ic2',signed(-i,2)+' μA');
+ put('out','uₒ = '+signed(i*5.1,1)+' mV');
+}
+tabs.forEach((b,i)=>b.onclick=()=>select(i));
+el('ui').oninput=update;
+el('reset').onclick=()=>{el('ui').value=0;update()};
+update();select(2);
+</script>
+</html>
