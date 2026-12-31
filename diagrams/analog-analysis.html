@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>模电分析设计题 · 四级运放与共射放大</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #ebf2f5; --surface: #fcfdfd; --fg: #193149; --muted: #4f657a;
+  --line: #d5e0e8; --blue: #2157be; --teal: #00776c; --gold: #a25916;
+  --soft: #e8f1ff; --on: #f6faff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #0f1725; --surface: #162435; --fg: #e7f1ff; --muted: #b5c7da;
+    --line: #394e65; --blue: #9abfff; --teal: #61deca; --gold: #ffc078;
+    --soft: #243b59; --on: #10233c;
+  }
+}
+* { box-sizing: border-box }
+body { margin: 0; padding: clamp(8px, 3vw, 30px); color: var(--fg); background: var(--bg); font: 15px/1.55 system-ui, "Microsoft YaHei", sans-serif }
+main { max-width: 1090px; margin: auto }
+h1 { margin: 0 0 14px; font-size: clamp(19px, 3vw, 26px) }
+article { border: 1px solid var(--line); border-radius: 17px; background: var(--surface); overflow: hidden; box-shadow: 0 12px 32px #192a4810 }
+header, nav { display: flex; align-items: center; gap: 7px; white-space: nowrap }
+header { padding: 12px; justify-content: space-between; border-bottom: 1px solid var(--line) }
+nav, .canvas, footer { overflow-x: auto }
+button { cursor: pointer; padding: 7px 11px; border: 0; border-radius: 8px; color: var(--muted); background: transparent; font: inherit; font-weight: 600 }
+button:hover { background: var(--soft) }
+button[aria-pressed=true] { background: var(--blue); color: var(--on) }
+#badge { padding: 4px 9px; border-radius: 9px; font-size: 13px; color: var(--blue); background: var(--soft) }
+svg { display: block; width: 100%; min-width: 850px; font-size: 17px }
+path, rect, circle { fill: none; stroke: currentColor; stroke-width: 2.1; stroke-linejoin: round; stroke-linecap: round }
+text { fill: currentColor; text-anchor: middle; font-variant-numeric: tabular-nums }
+.sub { font-size: 15px; baseline-shift: sub }
+.dot, .arrow { fill: currentColor; stroke: none }
+.part { fill: var(--surface) }
+.blue { color: var(--blue) }.teal { color: var(--teal) }.gold { color: var(--gold) }.muted { color: var(--muted) }
+.zone { fill: currentColor; fill-opacity: .035; stroke-opacity: .45; stroke-dasharray: 5 6; stroke-width: 1.2 }
+.heading { font-size: 20px; font-weight: 700 }
+.value { font-size: 19px; font-weight: 650 }
+.dimmed { opacity: .22 }
+.stage { transition: opacity .18s }
+.flow { stroke-dasharray: 5 6; animation: current-flow .95s linear infinite }
+@keyframes current-flow { to { stroke-dashoffset: -22 } }
+@media (prefers-reduced-motion: reduce) { .flow { animation: none } }
+footer { padding: 13px 16px; white-space: nowrap; text-align: center; font-weight: 650; color: var(--blue); background: var(--soft) }
+</style>
+<main>
+<h1>模电分析设计题 · 四级运放与共射放大</h1>
+<article>
+<header>
+  <nav aria-label="切换解题步骤">
+    <button aria-controls="opamps">第 1 题总览</button>
+    <button aria-controls="opamps amp1">A₁ 求和</button>
+    <button aria-controls="opamps amp2">A₂ 跟随</button>
+    <button aria-controls="opamps amp3">A₃ 加减</button>
+    <button aria-controls="opamps amp4">A₄ 积分</button>
+    <button aria-controls="dc">第 2 题直流</button>
+    <button aria-controls="ac">第 2 题微变</button>
+  </nav>
+  <span id="badge"></span>
+</header>
+<div class="canvas">
+<svg viewBox="0 0 1020 430" role="img" aria-labelledby="diagram-title">
+<title id="diagram-title"></title>
+<defs>
+  <circle id="dot" r="3.7" class="dot"/>
+  <circle id="port" r="4.5" class="part"/>
+  <rect id="res" x="-18" y="-7" width="36" height="14" rx="1" class="part"/>
+  <path id="gnd" d="M-13 0H13M-8 6H8M-3 12H3"/>
+  <path id="cap" d="M-5 -13V13M5 -13V13"/>
+  <path id="op" class="part" d="M0 -51L92 0L0 51Z"/>
+  <g id="npn">
+    <path d="M-23 -21V21" style="stroke-width:3.5"/>
+    <path d="M-23 -12L0 -30M-23 12L0 30"/>
+    <path class="arrow" d="M0 30l-14 -3l7 -9Z"/>
+  </g>
+</defs>
+
+<g id="opamps">
+  <rect class="zone blue" x="17" y="16" width="316" height="237" rx="12"/>
+  <rect class="zone teal" x="17" y="265" width="316" height="148" rx="12"/>
+  <rect class="zone gold" x="368" y="16" width="277" height="397" rx="12"/>
+  <rect class="zone blue" x="655" y="16" width="348" height="397" rx="12"/>
+  <g id="amp1" class="stage">
+    <text class="heading blue" x="108" y="46">反相加权求和</text>
+    <path d="M85 94H106M142 94H164V134H211M85 134H106M142 134H164M211 178H187V190M187 226V233M303 156H323"/>
+    <path class="blue" d="M183 134V65H229M265 65H323V156"/>
+    <use href="#op" x="211" y="156"/>
+    <text x="227" y="140">−</text><text x="227" y="184">+</text><text x="248" y="162" class="heading">A₁</text>
+    <use href="#res" x="124" y="94"/><use href="#res" x="124" y="134"/><use href="#res" x="247" y="65" class="blue"/>
+    <use href="#res" transform="translate(187 208) rotate(90)"/><use href="#gnd" x="187" y="233"/>
+    <use href="#port" x="80.5" y="94"/><use href="#port" x="80.5" y="134"/>
+    <use href="#dot" x="164" y="134"/><use href="#dot" x="183" y="134"/><use href="#dot" x="323" y="156"/>
+    <text x="48" y="100">uᵢ₁</text><text x="48" y="140">uᵢ₂</text>
+    <text x="124" y="76">R₁</text><text x="124" y="163">R₂</text><text x="247" y="48">R₃</text>
+    <text x="152" y="212">R′</text>
+    <text x="100" y="236" class="blue">uₒ₁ = −uᵢ₁ − 5uᵢ₂</text>
+  </g>
+  <g id="amp2" class="stage">
+    <text class="heading teal" x="97" y="298">电压跟随</text>
+    <path d="M100 362H211M303 340H323"/>
+    <path class="teal" d="M323 340V286H183V318H211"/>
+    <use href="#op" x="211" y="340"/>
+    <text x="227" y="324">−</text><text x="227" y="368">+</text><text x="248" y="347" class="heading">A₂</text>
+    <use href="#port" x="95.5" y="362"/><use href="#dot" x="323" y="340"/>
+    <text x="62" y="369">uᵢ₃</text><text x="113" y="396" class="teal">uₒ₂ = uᵢ₃</text>
+  </g>
+  <g id="amp3" class="stage">
+    <text x="507" y="49" class="heading gold">加权加减</text>
+    <path d="M323 156H350V174H387M423 174H492M323 340H350V218H387M423 218H492M451 218V261M451 297V318M584 196H612"/>
+    <path class="gold" d="M451 174V88H517M553 88H612V196"/>
+    <use href="#op" x="492" y="196"/>
+    <text x="508" y="180">−</text><text x="508" y="224">+</text><text x="532" y="203" class="heading">A₃</text>
+    <use href="#res" x="405" y="174"/><use href="#res" x="405" y="218"/>
+    <use href="#res" x="535" y="88" class="gold"/><use href="#res" transform="translate(451 279) rotate(90)"/>
+    <use href="#gnd" x="451" y="318"/>
+    <use href="#dot" x="451" y="174"/><use href="#dot" x="451" y="218"/><use href="#dot" x="612" y="196"/>
+    <text x="405" y="157">R₄</text><text x="405" y="245">R₅</text>
+    <text x="419" y="284">R₆</text><text x="535" y="125">R₇</text>
+    <text x="350" y="138" class="blue">uₒ₁</text><text x="351" y="367" class="teal">uₒ₂</text>
+    <text x="613" y="223" class="gold">uₒ₃</text>
+    <text x="546" y="278" class="gold">V₊ = uᵢ₃ / 2</text>
+    <text x="507" y="381" class="value gold">uₒ₃ = 1.5uᵢ₃ − 2uₒ₁</text>
+  </g>
+  <g id="amp4" class="stage">
+    <text x="826" y="49" class="heading blue">反相积分</text>
+    <path d="M612 196H674M710 196H783M783 240H763V262M763 298V312M875 218H964.5"/>
+    <path class="blue" d="M737 196V88H823M833 88H921V218"/>
+    <use href="#op" x="783" y="218"/>
+    <text x="799" y="202">−</text><text x="799" y="246">+</text><text x="821" y="226" class="heading">A₄</text>
+    <use href="#res" x="692" y="196"/><use href="#cap" x="828" y="88" class="blue"/>
+    <use href="#res" transform="translate(763 280) rotate(90)"/><use href="#gnd" x="763" y="312"/>
+    <use href="#dot" x="737" y="196"/><use href="#dot" x="921" y="218"/><use href="#port" x="969" y="218"/>
+    <text x="692" y="173">R₈</text><text x="828" y="132">C</text>
+    <text x="731" y="285">R₉</text><text x="963" y="197">uₒ</text>
+    <text x="837" y="344" class="blue">R₈C = 1 s</text>
+    <text x="828" y="381" class="value blue">duₒ/dt = −uₒ₃/(R₈C)</text>
+  </g>
+</g>
+
+<g id="dc">
+  <rect class="zone blue" x="17" y="16" width="547" height="397" rx="12"/>
+  <rect class="zone teal" x="582" y="16" width="420" height="397" rx="12"/>
+  <text x="291" y="50" class="heading blue">分压偏置共射电路 · 直流通路</text>
+  <path d="M206 122V84H478.5M385 84V111M385 147V182M206 158V282M206 318V366H385V318M385 282V242M206 212H362M385 366V380"/>
+  <use href="#res" transform="translate(206 140) rotate(90)"/>
+  <use href="#res" transform="translate(206 300) rotate(90)"/>
+  <use href="#res" transform="translate(385 129) rotate(90)"/>
+  <use href="#res" transform="translate(385 300) rotate(90)"/>
+  <use href="#npn" x="385" y="212"/><use href="#gnd" x="385" y="380"/>
+  <use href="#dot" x="385" y="84"/><use href="#dot" x="206" y="212"/>
+  <use href="#dot" x="385" y="366"/><use href="#dot" x="206" y="366"/>
+  <use href="#port" x="483" y="84"/>
+  <text x="517" y="91">V<tspan dy="4" font-size="15">CC</tspan></text>
+  <text x="167" y="147">R<tspan dy="4" font-size="15">b1</tspan></text>
+  <text x="167" y="307">R<tspan dy="4" font-size="15">b2</tspan></text>
+  <text x="347" y="134">R<tspan dy="4" font-size="15">C</tspan></text>
+  <text x="347" y="303">R<tspan dy="4" font-size="15">e</tspan></text>
+  <text x="411" y="215">T</text>
+  <g class="blue">
+    <path class="flow" d="M226 188H313M409 127V169M409 255V311"/>
+    <path class="arrow" d="M320 188l-9 -5v10Z M409 175l-5 -9h10Z M409 317l-5 -9h10Z"/>
+    <text x="275" y="174">I<tspan dy="4" font-size="15">B</tspan></text>
+    <text x="439" y="146">I<tspan dy="4" font-size="15">C</tspan></text>
+    <text x="439" y="282">I<tspan dy="4" font-size="15">E</tspan></text>
+  </g>
+  <text x="792" y="52" class="heading teal">先把基极分压网络做戴维南等效</text>
+  <text x="792" y="113" class="value">V<tspan class="sub">BB</tspan> = V<tspan class="sub">CC</tspan> · R<tspan class="sub">b2</tspan>/(R<tspan class="sub">b1</tspan> + R<tspan class="sub">b2</tspan>)</text>
+  <text x="792" y="158" class="value">R<tspan class="sub">B</tspan> = R<tspan class="sub">b1</tspan> ∥ R<tspan class="sub">b2</tspan></text>
+  <text x="792" y="229" class="value teal">I<tspan class="sub">B</tspan> = (V<tspan class="sub">BB</tspan> − U<tspan class="sub">BEQ</tspan>)/[R<tspan class="sub">B</tspan> + (β+1)R<tspan class="sub">e</tspan>]</text>
+  <text x="792" y="284">I<tspan class="sub">C</tspan> = βI<tspan class="sub">B</tspan>，I<tspan class="sub">E</tspan> = (β+1)I<tspan class="sub">B</tspan></text>
+  <text x="792" y="339" class="value">U<tspan class="sub">CE</tspan> = V<tspan class="sub">CC</tspan> − I<tspan class="sub">C</tspan>R<tspan class="sub">C</tspan> − I<tspan class="sub">E</tspan>R<tspan class="sub">e</tspan></text>
+  <text x="792" y="386" class="muted">耦合电容开路，信号源和 Rʟ 不进直流通路</text>
+</g>
+
+<g id="ac">
+  <rect class="zone blue" x="17" y="16" width="753" height="397" rx="12"/>
+  <rect class="zone teal" x="789" y="16" width="213" height="397" rx="12"/>
+  <text x="393" y="50" class="heading blue">中频微变等效电路</text>
+  <path d="M77 277V246M77 210V153H364V201M364 237V303H551V277M364 303V330M364 366V380M77 323V380M179 153V251M179 287V380"/>
+  <path d="M551 95V118M551 154V213M551 185H714M714 95V118M714 154V185M714 185H727.5"/>
+  <use href="#res" transform="translate(77 228) rotate(90)"/>
+  <use href="#res" transform="translate(179 269) rotate(90)"/>
+  <use href="#res" transform="translate(364 219) rotate(90)"/>
+  <use href="#res" transform="translate(364 348) rotate(90)"/>
+  <use href="#res" transform="translate(551 136) rotate(90)"/>
+  <use href="#res" transform="translate(714 136) rotate(90)"/>
+  <circle cx="77" cy="300" r="23" class="part"/>
+  <path d="M64 300Q70 285 77 300T90 300" class="blue"/>
+  <use href="#gnd" x="77" y="380"/><use href="#gnd" x="179" y="380"/><use href="#gnd" x="364" y="380"/>
+  <use href="#gnd" transform="translate(551 95) scale(1 -1)"/><use href="#gnd" transform="translate(714 95) scale(1 -1)"/>
+  <use href="#dot" x="179" y="153"/><use href="#dot" x="364" y="303"/>
+  <use href="#dot" x="551" y="185"/><use href="#dot" x="714" y="185"/><use href="#port" x="732" y="185"/>
+  <path class="part" d="M551 213l26 32l-26 32l-26 -32Z"/>
+  <path d="M551 230V253" class="blue"/><path class="arrow blue" d="M551 262l-6 -12h12Z"/>
+  <text x="611" y="249" class="blue">βi<tspan dy="4" font-size="15">b</tspan></text>
+  <g class="blue"><path class="flow" d="M231 132H311"/><path class="arrow" d="M318 132l-10 -5v10Z"/>
+  <text x="273" y="115">i<tspan dy="4" font-size="15">b</tspan></text></g>
+  <text x="37" y="305">vₛ</text><text x="117" y="234">Rₛ</text>
+  <text x="172" y="133" class="value blue">vᵢ</text>
+  <text x="211" y="261">Rʙ</text><text x="235" y="305" class="muted">R<tspan class="sub">b1</tspan> ∥ R<tspan class="sub">b2</tspan></text>
+  <text x="393" y="140">b</text><text x="392" y="291">e</text><text x="526" y="191">c</text>
+  <text x="406" y="224">r<tspan dy="4" font-size="15">be</tspan></text>
+  <text x="402" y="352" class="teal">Rₑ</text>
+  <text x="518" y="141">Rᴄ</text><text x="681" y="141">Rʟ</text>
+  <text x="740" y="168" class="value blue">vₒ</text>
+  <text x="895" y="50" class="heading teal">保留发射极电阻</text>
+  <text x="895" y="125" class="teal value">vᵢ = i<tspan class="sub">b</tspan>r<tspan class="sub">ib</tspan></text>
+  <text x="895" y="164">r<tspan class="sub">ib</tspan> = r<tspan class="sub">be</tspan> + (β+1)Rₑ</text>
+  <text x="895" y="227" class="teal value">vₒ = −βi<tspan class="sub">b</tspan>(Rᴄ ∥ Rʟ)</text>
+  <text x="895" y="287">Rᵢ = R<tspan class="sub">B</tspan> ∥ r<tspan class="sub">ib</tspan></text>
+  <text x="895" y="332">Rₒ = Rᴄ</text>
+  <text x="895" y="384" class="muted">求 Rₒ 时断开 Rʟ</text>
+</g>
+</svg>
+</div>
+<footer id="tip" aria-live="polite"></footer>
+</article>
+</main>
+<script>
+const buttons = [...document.querySelectorAll('nav button')];
+const views = ['opamps', 'dc', 'ac'].map(id => document.getElementById(id));
+const stages = [...document.querySelectorAll('.stage')];
+const tips = [
+  ['第 1 题 · 信号走向', 'A₁ 与 A₂ 分别把信号送入 A₃，A₄ 对 A₃ 的输出作反相积分。'],
+  ['反相加法器', 'R₃/R₁ = 1、R₃/R₂ = 5，所以 uₒ₁ = −uᵢ₁ − 5uᵢ₂。'],
+  ['电压跟随器', '输出直接反馈到反相端，虚短给出 uₒ₂ = uᵢ₃。'],
+  ['加权加减器', '分压给出 V₊ = uᵢ₃/2，uₒ₃ = 3V₊ − 2uₒ₁ = 2uᵢ₁ + 10uᵢ₂ + 1.5uᵢ₃。'],
+  ['反相积分器', 'R₈C = 1 s，duₒ/dt = −(2uᵢ₁ + 10uᵢ₂ + 1.5uᵢ₃)/(1 s)。'],
+  ['第 2 题 · 静态工作点', '耦合电容在直流下开路，发射极电阻在基极回路中体现为 (β+1)Rₑ。'],
+  ['第 2 题 · 中频增益', 'Aᵥ = vₒ/vᵢ = −β(Rᴄ ∥ Rʟ)/[r_be + (β+1)Rₑ]。']
+];
+function select(button, index) {
+  const [viewId, stageId] = button.getAttribute('aria-controls').split(' ');
+  buttons.forEach(tab => tab.setAttribute('aria-pressed', tab === button));
+  views.forEach(view => view.style.display = view.id === viewId ? '' : 'none');
+  stages.forEach(stage => stage.classList.toggle('dimmed', Boolean(stageId && stage.id !== stageId)));
+  [document.getElementById('badge').textContent, document.getElementById('tip').textContent] = tips[index];
+  document.getElementById('diagram-title').textContent = button.textContent;
+  const canvas = document.querySelector('.canvas');
+  const width = canvas.scrollWidth - canvas.clientWidth;
+  canvas.scrollLeft = stageId === 'amp4' ? width : stageId === 'amp3' ? width / 2 : 0;
+  document.querySelector('footer').scrollLeft = 0;
+  button.scrollIntoView({block: 'nearest', inline: 'nearest'});
+}
+buttons.forEach((button, index) => button.addEventListener('click', () => select(button, index)));
+select(buttons[0], 0);
+</script>
+</html>
