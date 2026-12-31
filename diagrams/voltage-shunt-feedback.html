@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第 3 题 · 电压并联负反馈</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #eef3f8; --card: #fcfdfd; --ink: #17324b; --muted: #51697e;
+  --line: #d3dfe9; --blue: #215ac0; --teal: #007568; --gold: #9f5515;
+  --soft: #eaf2ff; --on: #f7faff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #101a27; --card: #162434; --ink: #e4eef9; --muted: #b3c7d9;
+    --line: #3c5065; --blue: #9bbfff; --teal: #62dfc5; --gold: #ffbb7c;
+    --soft: #213751; --on: #102641;
+  }
+}
+* { box-sizing: border-box }
+body { margin: 0; padding: clamp(8px, 3vw, 32px); color: var(--ink); background: var(--bg); font: 15px/1.5 system-ui, "Microsoft YaHei", sans-serif }
+main { max-width: 1010px; margin: auto }
+h1 { margin: 0 0 14px; font-size: clamp(19px, 3vw, 26px) }
+article { background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; box-shadow: 0 12px 32px #172d4710 }
+header, nav { display: flex; align-items: center; gap: 7px; white-space: nowrap }
+header { padding: 11px; justify-content: space-between; border-bottom: 1px solid var(--line) }
+nav, .canvas, footer { overflow-x: auto }
+button { cursor: pointer; background: transparent; color: var(--muted); border: 0; border-radius: 8px; padding: 7px 12px; font: inherit; font-weight: 650 }
+button:hover { background: var(--soft) }
+button[aria-pressed=true] { background: var(--blue); color: var(--on) }
+#badge { background: var(--soft); color: var(--blue); border-radius: 9px; padding: 4px 9px; font-size: 13px }
+svg { display: block; width: 100%; min-width: 735px; font-size: 17px }
+text { fill: currentColor; text-anchor: middle }
+path, rect, circle { fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round }
+.part, .tag { fill: var(--card) }
+.dot, .arrow { fill: currentColor; stroke: none }
+.blue { color: var(--blue) }.teal { color: var(--teal) }.gold { color: var(--gold) }.muted { color: var(--muted) }
+.sub { font-size: 16px; baseline-shift: sub }
+.heading { font-size: 20px; font-weight: 700 }
+.result { font-size: 22px; font-weight: 700 }
+.tag { fill: currentColor; fill-opacity: .045; stroke-opacity: .4; stroke-dasharray: 5 6 }
+.dimmed { opacity: .22 }
+.diag-part { transition: opacity .2s }
+.bridge-gap { stroke: var(--card); stroke-width: 8 }
+.flow { stroke-dasharray: 5 6; animation: flow .9s linear infinite }
+@keyframes flow { to { stroke-dashoffset: -22 } }
+@media (prefers-reduced-motion: reduce) { .flow { animation: none } }
+footer { padding: 13px 16px; white-space: nowrap; text-align: center; font-weight: 650; color: var(--blue); background: var(--soft) }
+</style>
+<main>
+<h1>第 3 题 · 深度负反馈电路</h1>
+<article>
+<header>
+<nav aria-label="切换解题步骤">
+  <button aria-controls="circuit topology">反馈组态</button>
+  <button aria-controls="circuit sign">反馈正负</button>
+  <button aria-controls="equivalent gain">闭环增益</button>
+  <button aria-controls="equivalent ports">输入与输出电阻</button>
+</nav>
+<span id="badge"></span>
+</header>
+<div class="canvas">
+<svg viewBox="0 0 960 522" role="img" aria-labelledby="diagram-title">
+<title id="diagram-title">深度负反馈电路</title>
+<defs>
+  <circle id="port" class="part" r="5"/>
+  <circle id="node" class="dot" r="4"/>
+  <rect id="res" class="part" x="-22" y="-7" width="44" height="14" rx="1"/>
+  <path id="ground" d="M-13 0H13M-8 6H8M-3 12H3"/>
+  <g id="npn">
+    <path d="M-24 -22V22" style="stroke-width:3.5"/>
+    <path d="M-24 -11L0 -32M-24 11L0 32"/>
+    <path class="arrow" d="M0 32l-15 -3l7 -9Z"/>
+  </g>
+</defs>
+
+<g id="circuit">
+  <rect class="tag blue" x="18" y="19" width="924" height="414" rx="13"/>
+  <g id="bias" class="diag-part">
+    <path d="M326 80V61H818M495 61V80M706 61V80M326 124V236M495 124V236M706 124V173"/>
+    <use href="#res" transform="translate(326 102) rotate(90)"/>
+    <use href="#res" transform="translate(495 102) rotate(90)"/>
+    <use href="#res" transform="translate(706 102) rotate(90)"/>
+    <use href="#port" x="823" y="61"/><use href="#node" x="495" y="61"/><use href="#node" x="706" y="61"/>
+    <text x="856" y="67">+E<tspan class="sub">C</tspan></text>
+    <text x="287" y="107">R<tspan class="sub">C1</tspan></text>
+    <text x="534" y="107">R<tspan class="sub">C2</tspan></text>
+    <text x="667" y="107">R<tspan class="sub">C3</tspan></text>
+    <path d="M519 268H587V283M587 327V350M326 300V332H495V300M407 332V380H525M569 380H810M706 237V285M706 329V380"/>
+    <use href="#res" transform="translate(587 305) rotate(90)"/>
+    <use href="#res" x="547" y="380"/>
+    <use href="#res" transform="translate(706 307) rotate(90)"/>
+    <use href="#ground" x="587" y="350"/>
+    <use href="#port" x="815" y="380"/><use href="#node" x="706" y="380"/><use href="#node" x="407" y="332"/>
+    <text x="622" y="311">R₁</text><text x="747" y="312">R<tspan class="sub">e3</tspan></text>
+    <text x="547" y="413">尾电阻</text><text x="854" y="387">−E<tspan class="sub">E</tspan></text>
+  </g>
+  <g id="forward" class="diag-part">
+    <path d="M242 268H302M495 197H650V205H682"/>
+    <use href="#npn" x="326" y="268"/><use href="#npn" transform="translate(495 268) scale(-1 1)"/>
+    <use href="#npn" x="706" y="205"/>
+    <use href="#node" x="495" y="197"/>
+    <text x="366" y="281">T₁</text><text x="454" y="281">T₂</text><text x="747" y="217">T₃</text>
+    <text class="blue" x="576" y="182">T₂ 集电极驱动 T₃</text>
+  </g>
+  <g id="input-path" class="diag-part teal">
+    <path d="M72 268H110M154 268H242M67 360V379"/>
+    <use href="#res" x="132" y="268"/>
+    <use href="#port" x="67" y="268"/><use href="#port" x="67" y="355"/><use href="#ground" x="67" y="379"/>
+    <text x="132" y="245">R₁</text><text x="67" y="316" class="heading">uᵢ</text>
+    <text x="242" y="305" class="heading">x · 混合点</text>
+  </g>
+  <g id="feedback" class="diag-part gold">
+    <path class="bridge-gap" d="M320 151A6 6 0 0 1 332 151M489 151A6 6 0 0 1 501 151"/>
+    <path d="M242 268V151H320A6 6 0 0 1 332 151H387M431 151H489A6 6 0 0 1 501 151H706"/>
+    <use href="#res" x="409" y="151"/>
+    <path class="flow" d="M638 133H547M299 172H267V223"/>
+    <path class="arrow" d="M538 133l11 -5v10Z M267 230l-5 -10h10Z"/>
+    <text x="409" y="186" class="heading">R<tspan class="sub">F</tspan></text>
+  </g>
+  <g id="output-path" class="diag-part blue">
+    <path d="M706 151H832V213M832 257V304"/>
+    <use href="#res" transform="translate(832 235) rotate(90)"/>
+    <use href="#ground" x="832" y="304"/>
+    <text x="868" y="240">R<tspan class="sub">L</tspan></text>
+    <text x="870" y="171" class="heading">uₒ</text>
+  </g>
+  <use href="#node" x="242" y="268" class="teal"/><use href="#node" x="706" y="151" class="blue"/>
+</g>
+
+<g id="topology">
+  <text x="250" y="470" class="heading teal">输入端 · 电流在 x 点汇合</text>
+  <text x="710" y="470" class="heading blue">输出端 · 从负载两端取电压</text>
+  <text x="250" y="499">并联比较</text>
+  <text x="710" y="499">电压取样</text>
+</g>
+<g id="sign">
+  <text x="480" y="461" class="heading blue">vₓ ↑ → I<tspan class="sub">C2</tspan> ↓ → V<tspan class="sub">C2</tspan> ↑ → I<tspan class="sub">C3</tspan> ↑ → uₒ ↓</text>
+  <text x="480" y="507">uₒ 的下降经 R<tspan class="sub">F</tspan> 拉低 x 点的电位，抵消最初的变化</text>
+</g>
+
+<g id="equivalent">
+  <rect class="tag blue" x="18" y="19" width="924" height="483" rx="13"/>
+  <text x="480" y="62" class="heading blue">深反馈下的反相等效</text>
+  <path d="M129 239H204M248 239H484M484 291H450V332M620 265H814.5"/>
+  <path class="gold" d="M374 239V121H528M572 121H741V265"/>
+  <use href="#res" x="226" y="239"/>
+  <use href="#res" x="550" y="121" class="gold"/>
+  <path class="part" d="M484 207L620 265L484 323Z"/>
+  <use href="#ground" x="450" y="332"/>
+  <use href="#port" x="124" y="239"/><use href="#port" x="819.5" y="265"/>
+  <use href="#node" x="374" y="239" class="teal"/><use href="#node" x="741" y="265" class="blue"/>
+  <text x="108" y="213" class="heading teal">uᵢ</text><text x="835" y="242" class="heading blue">uₒ</text>
+  <text x="226" y="218">R₁</text><text x="550" y="98" class="gold">R<tspan class="sub">F</tspan></text>
+  <text x="502" y="245">−</text><text x="502" y="297">+</text>
+  <text x="536" y="271">放大级</text>
+  <text x="374" y="280" class="teal heading">x</text>
+</g>
+
+<g id="gain">
+  <g class="teal">
+    <text x="324" y="204">iᵢ 进入</text>
+    <path class="flow" d="M275 220H340"/><path class="arrow" d="M349 220l-10 -5v10Z"/>
+  </g>
+  <g class="gold">
+    <text x="448" y="104">i<tspan class="sub">f</tspan> 流向输出</text>
+    <path class="flow" d="M404 138H497"/><path class="arrow" d="M506 138l-10 -5v10Z"/>
+  </g>
+  <text x="480" y="404" class="heading">vₓ ≈ 0，iᵢ ≈ i<tspan class="sub">f</tspan>，所以 uᵢ/R₁ ≈ −uₒ/R<tspan class="sub">F</tspan></text>
+  <text x="480" y="459" class="result blue">A<tspan class="sub">uf</tspan> ≈ −R<tspan class="sub">F</tspan>/R₁</text>
+</g>
+
+<g id="ports">
+  <g class="teal">
+    <path d="M144 179H276"/><path class="arrow" d="M285 179l-10 -5v10Z"/>
+    <text x="211" y="158">从 uᵢ 端向右看</text>
+  </g>
+  <g class="blue">
+    <path d="M802 321H689"/><path class="arrow" d="M680 321l10 -5v10Z"/>
+    <text x="741" y="353">输入置零，断开负载</text>
+  </g>
+  <text x="253" y="415" class="heading teal">端口电阻含串联的 R₁</text>
+  <text x="253" y="462" class="result teal">R<tspan class="sub">if</tspan> ≈ R₁</text>
+  <text x="707" y="415" class="heading blue">电压负反馈降低输出电阻</text>
+  <text x="707" y="462" class="result blue">R<tspan class="sub">of</tspan> ≈ R<tspan class="sub">o0</tspan>/(1 + T<tspan class="sub">o</tspan>)</text>
+</g>
+</svg>
+</div>
+<footer id="tip" aria-live="polite"></footer>
+</article>
+</main>
+<script>
+const byId = id => document.getElementById(id);
+const buttons = [...document.querySelectorAll('nav button')];
+const tips = [
+  ['电压 · 并联', 'R_F 接在输出节点和输入混合点之间，从输出采样电压，在输入侧比较电流。'],
+  ['闭环 · 负反馈', '左管基极上升时，T₂ 集电极电压上升，T₃ 集电极输出下降，反馈抵消输入变化。'],
+  ['深反馈 · 反相', '从题目所标的 uᵢ 端计算，A_uf ≈ −R_F/R₁。'],
+  ['端口 · 含 R₁', '输入混合点的等效电阻很小，uᵢ 端还串有 R₁。输出电阻因电压负反馈而减小。']
+];
+function select(button, index) {
+  const active = button.getAttribute('aria-controls').split(' ');
+  buttons.forEach(tab => tab.setAttribute('aria-pressed', tab === button));
+  for (const id of ['circuit', 'equivalent', 'topology', 'sign', 'gain', 'ports']) {
+    byId(id).style.display = active.includes(id) ? '' : 'none';
+  }
+  byId('bias').classList.toggle('dimmed', index === 0);
+  byId('forward').classList.toggle('dimmed', index === 0);
+  byId('output-path').classList.toggle('dimmed', index === 1);
+  [byId('badge').textContent, byId('tip').textContent] = tips[index];
+  byId('diagram-title').textContent = button.textContent;
+  document.querySelector('footer').scrollLeft = 0;
+  document.querySelector('.canvas').scrollLeft = 0;
+  button.scrollIntoView({block: 'nearest', inline: 'nearest'});
+}
+buttons.forEach((button, index) => button.addEventListener('click', () => select(button, index)));
+select(buttons[0], 0);
+</script>
+</html>
