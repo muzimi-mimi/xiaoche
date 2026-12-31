@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>模拟电子技术 · 选择题读图</title>
+<style>
+:root {
+  color-scheme: light;
+  --bg: #edf3f7; --paper: #fcfdfd; --ink: #1b3146; --muted: #516779;
+  --line: #cfdae4; --blue: #245cc3; --teal: #007667; --amber: #9a5017;
+  --tint: #eef5ff; --on: #f7fbff;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --bg: #101926; --paper: #172435; --ink: #ebf3fc; --muted: #b2c5d7;
+    --line: #364b60; --blue: #92baff; --teal: #5be0c3; --amber: #ffb777;
+    --tint: #243750; --on: #132642;
+  }
+}
+* { box-sizing: border-box }
+body { margin: 0; padding: clamp(8px, 3vw, 32px); color: var(--ink); background: var(--bg); font: 15px/1.5 system-ui, "Microsoft YaHei", sans-serif }
+main { max-width: 920px; margin: auto }
+h1 { font-size: clamp(19px, 3vw, 26px); margin: 0 0 14px }
+article { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 10px 28px #182b4510; overflow: hidden }
+header, nav { display: flex; align-items: center; gap: 8px; white-space: nowrap }
+header { padding: 12px; justify-content: space-between; border-bottom: 1px solid var(--line) }
+nav, .canvas, footer { overflow-x: auto }
+button { border: 0; border-radius: 8px; padding: 7px 11px; background: transparent; color: var(--muted); font: inherit; font-weight: 650; cursor: pointer }
+button:hover { background: var(--tint) }
+button[aria-pressed="true"] { background: var(--blue); color: var(--on) }
+#badge { flex: none; background: var(--tint); color: var(--blue); padding: 4px 9px; border-radius: 9px; font-size: 13px }
+svg { display: block; width: 100%; min-width: 690px; font-size: 16px; font-variant-numeric: tabular-nums }
+text { fill: currentColor; text-anchor: middle }
+path, rect, circle { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round }
+.wire { color: var(--ink) }
+.dot, .arrow { fill: currentColor; stroke: none }
+.port, .res { fill: var(--paper) }
+.box { fill: currentColor; fill-opacity: .035; stroke-opacity: .35; stroke-dasharray: 5 5 }
+.grid { stroke-dasharray: 4 6; stroke-width: 1.4 }
+.wave { stroke-width: 2.8 }
+.heading { font-weight: 700; font-size: 20px }
+.number { font-weight: 750; font-size: 23px }
+.blue { color: var(--blue) }.teal { color: var(--teal) }.amber { color: var(--amber) }.muted { color: var(--muted) }
+.dimmed { opacity: .22 }
+.flow { stroke-dasharray: 5 6; animation: flow 1s linear infinite }
+@keyframes flow { to { stroke-dashoffset: -22 } }
+@media (prefers-reduced-motion: reduce) { .flow { animation: none } }
+footer { padding: 12px 16px; text-align: center; white-space: nowrap; background: var(--tint); color: var(--blue); font-weight: 650 }
+[hidden] { display: none }
+</style>
+<main>
+<h1>模拟电子技术 · 选择题读图</h1>
+<article>
+<header>
+  <nav aria-label="切换题目">
+    <button aria-controls="bias">第 4 题 · 放大</button>
+    <button aria-controls="power">第 8 题 · 功率</button>
+    <button aria-controls="filter">第 9 题 · 滤波</button>
+    <button aria-controls="clamp">第 10 题 · 钳位</button>
+  </nav>
+  <span id="badge"></span>
+</header>
+<div class="canvas">
+<svg viewBox="0 0 860 458" role="img" aria-labelledby="diagram-title">
+<title id="diagram-title"></title>
+<defs>
+  <circle id="node" r="3.6" class="dot"/>
+  <circle id="terminal" r="4.5" class="port"/>
+  <rect id="resistor" x="-7" y="-18" width="14" height="36" rx="1" class="res"/>
+  <path id="capacitor" d="M-5 -11V11M5 -11V11"/>
+  <path id="ground" d="M-12 0H12M-7 5H7M-3 10H3"/>
+  <g id="bjt-core">
+    <path d="M-19 -18V18" style="stroke-width:3"/>
+    <path d="M-19 -11L0 -26M-19 11L0 26"/>
+  </g>
+  <g id="npn">
+    <use href="#bjt-core"/><path class="arrow" d="M0 26l-12 -3l6 -8Z"/>
+  </g>
+  <g id="pnp">
+    <use href="#bjt-core"/><path class="arrow" d="M-15 14l12 3l-6 8Z"/>
+  </g>
+  <g id="diode">
+    <path d="M-14 -11V11M-14 0L14 -11V11Z"/>
+  </g>
+</defs>
+
+<g id="bias">
+  <g transform="translate(18 16)" id="bias-a"></g>
+  <g transform="translate(442 16)" id="bias-b"></g>
+  <g transform="translate(18 234)" id="bias-c"></g>
+  <g transform="translate(442 234)" id="bias-d"></g>
+</g>
+
+<g id="power">
+  <rect class="box teal" x="18" y="18" width="334" height="420" rx="12"/>
+  <rect class="box blue" x="370" y="18" width="472" height="420" rx="12"/>
+  <text x="185" y="50" class="heading teal">互补推挽输出级</text>
+  <path d="M158 95H191V119M191 171V226M191 226V267M191 319V366H158M172 145H116V293H172M116 226H84M191 226H273V248M273 284V318"/>
+  <use href="#npn" x="191" y="145"/>
+  <use href="#pnp" transform="translate(191 293) scale(1 -1)"/>
+  <use href="#terminal" x="158" y="95"/><use href="#terminal" x="158" y="366"/>
+  <use href="#node" x="116" y="226"/><use href="#node" x="191" y="226"/>
+  <use href="#terminal" x="84" y="226"/><use href="#resistor" x="273" y="266"/><use href="#ground" x="273" y="318"/>
+  <text x="119" y="98">+12 V</text><text x="119" y="372">−12 V</text>
+  <text x="60" y="232">uᵢ</text><text x="272" y="211">uₒ</text><text x="309" y="271">8 Ω</text>
+  <text x="236" y="147">NPN</text><text x="236" y="300">PNP</text>
+  <text class="teal" x="185" y="413">每侧电源给晶体管留出 2 V</text>
+
+  <text x="606" y="50" class="heading blue">输出摆幅上限</text>
+  <path class="muted" d="M476 82V345M476 213H810"/>
+  <path class="grid amber" d="M476 93H810M476 333H810"/>
+  <path class="grid muted" d="M476 113H810M476 313H810"/>
+  <path id="power-wave" class="wave blue"/>
+  <text class="amber" x="428" y="95">+12 V</text><text x="428" y="123">+10 V</text>
+  <text x="435" y="219">0 V</text>
+  <text x="428" y="314">−10 V</text><text class="amber" x="428" y="342">−12 V</text>
+  <text x="812" y="237" class="muted">t</text>
+  <text x="606" y="380" class="blue">有效值 = 10 / √2 V</text>
+  <text x="606" y="413" class="number blue">最大平均功率  6.25 W</text>
+</g>
+
+<g id="filter">
+  <rect class="box blue" x="18" y="18" width="824" height="420" rx="12"/>
+  <text x="430" y="56" class="heading blue">常见全波整流滤波 · 轻载极限示意</text>
+  <path class="muted" d="M133 102V330H800"/>
+  <path class="grid teal" d="M133 125H215.5"/><path class="wave teal" d="M215.5 125H797"/>
+  <path id="rectified-wave" class="wave blue"/>
+  <text x="78" y="131" class="teal">14.14 V</text><text x="92" y="336" class="muted">0 V</text>
+  <text x="803" y="356" class="muted">t</text>
+  <text x="626" y="108" class="teal">理想大电容在极轻载时接近峰值</text>
+  <text x="430" y="374" class="blue">蓝线为全波整流波形，电容充电后维持较高电压</text>
+  <text x="430" y="408" class="muted">题图未显示整流拓扑，所列电压选项与这一估算不符</text>
+</g>
+
+<g id="clamp">
+  <rect class="box blue" x="18" y="18" width="448" height="420" rx="12"/>
+  <rect class="box teal" x="484" y="18" width="358" height="420" rx="12"/>
+  <text class="heading blue" x="242" y="51">上拉与二极管钳位</text>
+  <text x="304" y="83">+5 V</text>
+  <use href="#terminal" x="304" y="98"/>
+  <path d="M304 103V127M304 163V209H210M182 209H108" opacity=".30"/><path class="blue flow" d="M304 103V127M304 163V209H210M182 209H108"/>
+  <use href="#resistor" x="304" y="145"/><text x="331" y="151">R</text>
+  <use href="#diode" class="blue" x="196" y="209"/>
+  <path class="blue" d="M304 209H387"/>
+  <use href="#terminal" x="103" y="209"/><use href="#terminal" x="392" y="209"/><use href="#node" x="304" y="209"/>
+  <text x="98" y="183">U₁ = 0 V</text>
+  <text x="196" y="181" class="blue">D₁ 导通</text>
+  <text x="384" y="182" class="blue heading">Uₒ = 0.7 V</text>
+  <g class="dimmed">
+    <path d="M304 209V312H210M182 312H108"/>
+    <use href="#diode" x="196" y="312"/><use href="#terminal" x="103" y="312"/>
+  </g>
+  <text x="98" y="285">U₂ = 3 V</text><text x="196" y="285" class="muted">D₂ 截止</text>
+  <text x="242" y="382" class="muted">两只二极管的阴极都在输入侧（左）</text>
+
+  <text x="663" y="66" class="heading teal">从阳极减阴极</text>
+  <text x="663" y="124">R 把 Uₒ 向 +5 V 拉高</text>
+  <text x="663" y="170">D₁ 先到达正向导通条件</text>
+  <text x="663" y="216" class="number teal">Uₒ = 0 + 0.7 V</text>
+  <path class="grid muted" d="M523 250H803"/>
+  <text x="663" y="295">再检查 D₂ 两端电压</text>
+  <text x="663" y="337" class="number teal">0.7 − 3 = −2.3 V</text>
+  <text x="663" y="385">D₂ 反偏，保持截止</text>
+</g>
+</svg>
+</div>
+<footer id="tip" aria-live="polite"></footer>
+</article>
+</main>
+<script>
+const byId = id => document.getElementById(id);
+const biasCases = [
+  ['a', '电容隔开基极偏置', 0],
+  ['b', 'C₁ 将交流输入旁路', 1],
+  ['c', '基极有直流偏置，输入经 C₁ 耦合', 2],
+  ['d', 'Rᵦ 接地，基极缺少直流正向偏置', 3]
+];
+
+function drawBias([letter, reason, type]) {
+  const inlineCap = type !== 1;
+  const biasX = type === 0 ? 74 : type === 1 ? 141 : 147;
+  const biasLead = type === 3 ? 'M147 107V130M147 166V178' :
+    'M' + biasX + ' 59V65M' + biasX + ' 101V107';
+  const baseLead = inlineCap ? 'M43 107H99M109 107H219V133H240' : 'M43 107H219V133H240';
+  const cap = inlineCap ? '<use href="#capacitor" x="104" y="107"/><text x="104" y="145">C₁</text>' :
+    '<path d="M83 59V77M83 87V107"/><use href="#capacitor" transform="translate(83 82) rotate(90)"/><text x="53" y="87">C₁</text><use href="#node" x="83" y="59"/><use href="#node" x="141" y="59"/><use href="#node" x="83" y="107"/>';
+  const supplyStart = type === 1 ? 83 : type === 3 ? 259 : biasX;
+  byId('bias-' + letter).innerHTML = `
+    <rect class="box ${type === 2 ? 'teal' : 'muted'}" x="0" y="0" width="400" height="208" rx="12"/>
+    <text class="heading ${type === 2 ? 'teal' : 'muted'}" x="200" y="32">${letter.toUpperCase()} · ${reason}</text>
+    <g class="${type === 2 ? 'teal' : 'muted'}">
+      <path d="M${supplyStart} 59H337M259 59V67M259 103V107M259 107H311M321 107H351M259 159V178H43M${baseLead.slice(1)}"/>
+      <path d="${biasLead}"/>
+      <use href="#terminal" x="38" y="107"/><use href="#terminal" x="38" y="178"/><use href="#terminal" x="356" y="107"/>
+      <use href="#terminal" x="342" y="59"/><text x="370" y="65">Eᴄ</text>
+      <use href="#npn" x="259" y="133"/><use href="#ground" x="259" y="190"/><path d="M259 178V190"/>
+      <use href="#resistor" x="259" y="85"/><text x="288" y="84">Rᴄ</text>
+      <use href="#capacitor" x="316" y="107"/><text x="316" y="145">C₂</text>
+      <use href="#resistor" x="${biasX}" y="${type === 3 ? 148 : 83}"/>
+      <text x="${biasX + 28}" y="${type === 3 ? 152 : 88}">Rᵦ</text>
+      <use href="#node" x="${biasX}" y="107"/>
+      ${type === 3 ? '<use href="#node" x="147" y="178"/>' : '<use href="#node" x="259" y="59"/>'}
+      <use href="#node" x="259" y="107"/><use href="#node" x="259" y="178"/>
+      ${cap}
+    </g>`;
+}
+biasCases.forEach(drawBias);
+
+function drawWave(id, count, point) {
+  let path = '';
+  for (let n = 0; n <= count; n++) {
+    const [x, y] = point(n / count);
+    path += (n === 0 ? 'M' : 'L') + x.toFixed(2) + ' ' + y.toFixed(2);
+  }
+  byId(id).setAttribute('d', path);
+}
+drawWave('power-wave', 240, t => [476 + 323 * t, 213 - 100 * Math.sin(4 * Math.PI * t)]);
+drawWave('rectified-wave', 240, t => [133 + 660 * t, 330 - 205 * Math.abs(Math.sin(4 * Math.PI * t))]);
+
+const slides = {
+  bias: ['选 C · 共射放大', '先把电容视为直流开路，再确认基极的偏置来自电源，交流输入从 C₁ 进入。'],
+  power: ['选 A · 6.25 W', '输出峰值 12 − 2 = 10 V，正弦的最大平均功率为 10² ÷ (2 × 8) = 6.25 W。'],
+  filter: ['选项待核对', '10 V 是有效值，理想正弦峰值为 10√2 ≈ 14.14 V。'],
+  clamp: ['选 D · 0.7 V', 'D₁ 导通把 Uₒ 钳在 0.7 V，D₂ 两端电压为 0.7 − 3 = −2.3 V。']
+};
+const buttons = [...document.querySelectorAll('nav button')];
+function select(button) {
+  const activeId = button.getAttribute('aria-controls');
+  for (const tab of buttons) {
+    tab.setAttribute('aria-pressed', tab === button);
+    byId(tab.getAttribute('aria-controls')).style.display = tab === button ? '' : 'none';
+  }
+  byId('diagram-title').textContent = button.textContent;
+  [byId('badge').textContent, byId('tip').textContent] = slides[activeId];
+  document.querySelector('.canvas').scrollLeft = 0;
+  document.querySelector('footer').scrollLeft = 0;
+  button.scrollIntoView({block: 'nearest', inline: 'nearest'});
+}
+buttons.forEach(button => button.addEventListener('click', () => select(button)));
+select(buttons[0]);
+</script>
+</html>
