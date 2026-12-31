@@ -133,10 +133,18 @@ try {
 
     for ($round = 1; $round -le $cfg.MaxTry; $round++) {
 
-        if (-not (Test-PortalTcp -HostName $cfg.PortalHost -Port 80 -TimeoutMs 2000)) {
-            Write-PortalLog ("第 {0}/{1} 轮：门户 {2}:80 暂不可达，{3}s 后重试" -f $round, $cfg.MaxTry, $cfg.PortalHost, $cfg.RetryDelaySec) 'WARN'
-            if ($round -lt $cfg.MaxTry) { Start-Sleep -Seconds $cfg.RetryDelaySec }
-            continue
+        $portalReady = Test-PortalTcp -HostName $cfg.PortalHost -Port 80 -TimeoutMs 2000
+        if (-not $portalReady) {
+            Write-PortalLog ("第 {0}/{1} 轮：门户 {2}:80 暂不可达" -f $round, $cfg.MaxTry, $cfg.PortalHost) 'WARN'
+            if ($round -eq $cfg.MaxTry) { continue }
+
+            # 登录 Windows 时网卡可能仍在连接；门户一可达就继续本轮。
+            $wait = [System.Diagnostics.Stopwatch]::StartNew()
+            while (-not $portalReady -and $wait.Elapsed.TotalSeconds -lt $cfg.RetryDelaySec) {
+                Start-Sleep -Milliseconds 500
+                $portalReady = Test-PortalTcp -HostName $cfg.PortalHost -Port 80 -TimeoutMs 500
+            }
+            if (-not $portalReady) { continue }
         }
 
         if (-not $Force) {

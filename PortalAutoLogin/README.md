@@ -15,7 +15,7 @@ PortalAutoLogin/
 ├─ AutoLogin.ps1          唯一入口：参数解析、配置加载、重试主流程、退出码
 ├─ Config-Form.ps1        配置表单（学号 / 密码 / 供应商），保存后可直接触发登录
 ├─ run.cmd                唯一命令行入口：login / config / status / logout / browser / test
-├─ AutoLogin.vbs          开机静默启动器（启动项调用它，不闪黑框）
+├─ AutoLogin.vbs          登录时的静默启动器（计划任务调用它，不闪黑框）
 ├─ config.example.json    配置模板（入库）
 ├─ config.json            实际配置，含明文密码（**已被 .gitignore 排除**）
 ├─ lib/
@@ -132,7 +132,7 @@ run.cmd config
 | `carrier` | `中国移动` | 校园网 / 中国移动 / 中国联通 / 中国电信，决定账号后缀 |
 | `suffixMode` | `auto` | `none` 只提纯账号；`portal` 交给门户按下拉框拼后缀；`auto` 单数轮 none、双数轮 portal |
 | `maxTry` | `12` | 最多尝试轮数（开机时网络可能尚未就绪） |
-| `retryDelaySec` | `10` | 每轮失败后等待秒数 |
+| `retryDelaySec` | `10` | 认证失败后的重试间隔。门户不可达时，在这个时间内短间隔探测，一可达就继续 |
 | `cdpPort` | `19222` | 浏览器自动化调试端口 |
 | `openBrowser` | `true` | 结束后是否保留/打开门户页 |
 | `httpFallback` | `true` | 浏览器失败时是否用 HTTP 接口兜底 |
@@ -155,18 +155,26 @@ run.cmd config
 
 ## 五、开机自启动
 
-启动项只有一个快捷方式：
+计划任务 `Portal-AutoLogin` 在当前用户登录 Windows 时触发，零配置延迟，使用电池时也可运行。脚本负责等待校园网门户就绪。启动器隐藏 PowerShell 窗口，并将脚本退出码交给任务计划程序。
 
+在 `PortalAutoLogin` 目录打开 Windows PowerShell，执行以下命令注册任务：
+
+```powershell
+$root = (Get-Location).Path
+$user = [Security.Principal.WindowsIdentity]::GetCurrent().Name
+$script = Join-Path $root 'AutoLogin.vbs'
+$action = New-ScheduledTaskAction -Execute "$env:SystemRoot\System32\wscript.exe" `
+    -Argument ('//B //Nologo "{0}"' -f $script) -WorkingDirectory $root
+$trigger = New-ScheduledTaskTrigger -AtLogOn -User $user
+$principal = New-ScheduledTaskPrincipal -UserId $user -LogonType Interactive -RunLevel Limited
+$settings = New-ScheduledTaskSettingsSet -AllowStartIfOnBatteries -DontStopIfGoingOnBatteries `
+    -MultipleInstances IgnoreNew
+Register-ScheduledTask -TaskName 'Portal-AutoLogin' -Action $action -Trigger $trigger `
+    -Principal $principal -Settings $settings -ErrorAction Stop
 ```
-%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\Portal-AutoLogin.lnk
-→ wscript.exe "D:\codex\PortalAutoLogin\AutoLogin.vbs"
-```
 
-- **关闭**：删除该 `.lnk`（`Win+R` → `shell:startup`），其余文件可保留
-- **重建**：在 `shell:startup` 目录新建快捷方式，目标填
-  `wscript.exe "D:\codex\PortalAutoLogin\AutoLogin.vbs"`
-
-`AutoLogin.vbs` 只做三件事：切到脚本目录、检查 `AutoLogin.ps1` 与 `lib/` 是否存在、用隐藏窗口启动 PowerShell。开机阶段不弹任何对话框，失败信息只写 `AutoLogin.log`。
+- **迁移旧启动项**：先通过 `Start-ScheduledTask -TaskName 'Portal-AutoLogin'` 测试，并在 `AutoLogin.log` 确认运行成功，再将 `shell:startup` 中的 `Portal-AutoLogin.lnk` 移出启动目录，避免重复登录。
+- **关闭**：执行 `Disable-ScheduledTask -TaskName 'Portal-AutoLogin'`。需要恢复时执行 `Enable-ScheduledTask -TaskName 'Portal-AutoLogin'`。
 
 ---
 
@@ -177,7 +185,7 @@ run.cmd / AutoLogin.vbs
   └─ powershell -File AutoLogin.ps1
        ├─ 读 config.json 并校验（失败 → 退出码 2）
        └─ 最多 maxTry 轮，每轮：
-            1) TCP 探测 10.0.1.5:80；不可达就等 retryDelaySec 再试
+            1) TCP 探测 10.0.1.5:80；不可达就在 retryDelaySec 内短间隔探测
             2) GET /drcom/chkstatus；已在线 → 直接收工
             3) GET / 预热门户页（让 AC 登记本机）
             4) 浏览器自动化（主力）
